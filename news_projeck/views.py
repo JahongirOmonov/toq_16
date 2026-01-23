@@ -19,14 +19,22 @@ def news_list(request):
 def news_detail(request, pk):
     news = get_object_or_404(News, pk=pk)
     context = {
-        'news': news
+        'new': news
     }
     return render(request, 'detail.html', context)
 
 def home_page_view(request):
     categories = Category.objects.all()
     news = News.objects.filter(status = News.Status.Published)
+    uzb_news = News.objects.filter(category__name = "O‘zbekiston")[1:5]
+    last_uzb_new = News.objects.filter(category__name = "O‘zbekiston")[0]
+    jahon_news = News.objects.filter(category__name = "Jahon")[1:5]
+    last_jahon_new = News.objects.filter(category__name = "Jahon")[0]
     context = {
+        'jahon_news':jahon_news,
+        'last_jahon_new':last_jahon_new,
+        'last_uzb_new':last_uzb_new,
+        'uzb_news':uzb_news,
         'categories':categories,
         'news':news
     }
